@@ -2,8 +2,7 @@ import ProductRow from './ProductRow.jsx';
 
 const columns = ['Tên', 'SKU', 'Danh mục', 'Giá', 'Tồn kho', 'Trạng thái', 'Thao tác'];
 
-export default function ProductTable({ products, categories}) {
-
+export default function ProductTable({ products, categories = [], onDelete }) {
   return (
     <div className="product-table-wrap">
       <table className="product-table">
@@ -14,11 +13,7 @@ export default function ProductTable({ products, categories}) {
         </thead>
         <tbody>
           {products.map((product) => (
-            <ProductRow
-              key={product.id}
-              product={product}
-              categories={categories}
-            />
+            <ProductRow key={product.id} product={product} categories={categories} onDelete={onDelete} />
           ))}
         </tbody>
       </table>

@@ -1,18 +1,18 @@
-// HOAN_THIEN: dựng bố cục trang và khai báo các route theo đề (Mục 4.1, 4.2, 4.3).
-// Xoá đoạn return bên dưới khi bắt đầu làm bài.
+import { useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProductForm from './components/ProductForm.jsx';
+import ProductsPage from './components/ProductsPage.jsx';
+
 export default function App() {
+  const [toast, setToast] = useState('');
+
   return (
-    <div>
-      <header className="header">
-        <p className="header-title">HomeChef Admin</p>
-      </header>
-      <main>
-        <div className="main-header">
-          <h1 className="main-title">Sản phẩm</h1>
-          <button className="add-btn">Thêm sản phẩm</button>
-        </div>
-      </main>
-    </div>
-    
+    <Routes>
+      <Route path="/" element={<Navigate to="/products" replace />} />
+      <Route path="/products" element={<ProductsPage toast={toast} setToast={setToast} />} />
+      <Route path="/products/new" element={<ProductForm setToast={setToast} />} />
+      <Route path="/products/:id/edit" element={<ProductForm edit setToast={setToast} />} />
+      <Route path="*" element={<Navigate to="/products" replace />} />
+    </Routes>
   );
 }
